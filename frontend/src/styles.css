@@ -1,0 +1,261 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values .
+ * Colours are hex values from the TexTracer palette.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success-text: var(--success-text);
+  --color-warning-text: var(--warning-text);
+  --color-destructive-text: var(--destructive-text);
+  --color-info-text: var(--info-text);
+  --color-field: var(--field);
+  --color-topbar: var(--topbar);
+  --color-elevated: var(--elevated);
+  --color-panel-head: var(--panel-head);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-navy: var(--brand-navy);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.375rem;
+  /* Surface hierarchy: app < sidebar/topbar < card < panel header < elevated (popovers, dialogs) */
+  --background: #101B2B;
+  --foreground: #F0F3F7;
+  --card: #1B2D44;
+  --card-foreground: #F0F3F7;
+  --popover: #233A55;
+  --popover-foreground: #F0F3F7;
+  --elevated: #233A55;
+  --panel-head: #1F3550;
+  --topbar: #172A42;
+  --field: #152538;
+  --primary: #315777;
+  --primary-foreground: #F0F3F7;
+  --secondary: #233A55;
+  --secondary-foreground: #E8EDF3;
+  --muted: #203957;
+  --muted-foreground: #A9B8C9;
+  --accent: #284563;
+  --accent-foreground: #F0F3F7;
+  --border: #344B63;
+  --input: #3F5873;
+  --ring: #6E9BC0;
+  /* Operational status colours (fills, dots, rings) and AA-readable text variants for small labels */
+  --success: #299B78;
+  --success-foreground: #08151F;
+  --success-text: #4FC29B;
+  --destructive: #D76D75;
+  --destructive-foreground: #1A0D12;
+  --destructive-text: #EE979E;
+  --warning: #D6A34D;
+  --warning-foreground: #E8C27A;
+  --warning-text: #E8C27A;
+  --info: #6E9BC0;
+  --info-foreground: #0B1A2A;
+  --info-text: #9CC0DE;
+  --brand-gold: #D6A34D;
+  --brand-navy: #14243B;
+  --chart-1: #6E9BC0;
+  --chart-2: #299B78;
+  --chart-3: #A9B8C9;
+  --chart-4: #D6A34D;
+  --chart-5: #D76D75;
+  --sidebar: #14243B;
+  --sidebar-foreground: #E8EDF3;
+  --sidebar-primary: #6E9BC0;
+  --sidebar-primary-foreground: #14243B;
+  --sidebar-accent: #203957;
+  --sidebar-accent-foreground: #F0F3F7;
+  --sidebar-border: #2A4059;
+  --sidebar-ring: #6E9BC0;
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(5 12 22 / 0.35);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 6px 18px -6px rgb(5 12 22 / 0.55);
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.003em;
+    font-size: 14px;
+    min-width: 320px;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.012em; }
+  h1, h2, h3 { font-weight: 600; }
+
+  ::selection { background: rgb(110 155 192 / 0.35); color: #fff; }
+
+  input::placeholder, textarea::placeholder { color: #8295AA; opacity: 1; }
+
+  /* Subtle, themed scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: #3A5470 transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #3A5470; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #4C6B8C; background-clip: content-box; border: 2px solid transparent; }
+
+  button, a, input, select, textarea {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-out);
+  }
+  button:not(:disabled):active { transform: translateY(0.5px) scale(0.985); }
+
+  :focus-visible { outline: none; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgb(110 155 192 / 0.22); border-color: var(--ring); }
+
+  /* Tables: dense, legible, tabular figures */
+  table { font-variant-numeric: tabular-nums; }
+  table thead th {
+    font-weight: 600; text-transform: uppercase; font-size: 10.5px; letter-spacing: .06em;
+    color: var(--color-muted-foreground); padding: 0 12px 10px 0; white-space: nowrap;
+  }
+  table thead tr { border-bottom-color: var(--color-border); }
+  table tbody td { padding-right: 12px; vertical-align: middle; }
+  table tbody tr { transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+  table tbody tr:hover { background-color: rgb(110 155 192 / 0.09); }
+  table tbody tr { border-color: rgb(52 75 99 / 0.7); }
+  .font-mono, code, kbd { font-family: var(--font-mono); letter-spacing: 0; }
+}
+
+/* ---------- Motion (all purely presentational, 150-250ms unless noted) ---------- */
+@keyframes splash-out {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@utility splash-exit { animation: splash-out 2.1s ease forwards; }
+
+@keyframes trace-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes scan-pulse { 0%,100% { transform: scale(.82); opacity:.35; } 50% { transform: scale(1); opacity:.8; } }
+@keyframes rise-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+
+@utility page-enter { animation: rise-in 240ms var(--ease-out) both; }
+@utility trace-line { transform-origin:left; animation:trace-line 800ms ease-out both; }
+@utility scan-pulse { animation:scan-pulse 1.8s ease-in-out infinite; }
+@utility panel-in { animation: fade-in 260ms var(--ease-out) both; }
+
+/* Panels / KPI cards: soft elevation, gentle hover lift */
+@utility surface {
+  box-shadow: var(--shadow-panel);
+  transition: box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+@utility surface-hover {
+  &:hover { box-shadow: var(--shadow-lift); border-color: #46617D; transform: translateY(-1px); }
+}
+
+/* Live RFID feed: the newest row (first in the list) briefly glows blue when it appears.
+   Rows are keyed by scan id, so only a newly inserted row mounts and plays this. Brief, one-shot. */
+@keyframes scan-arrive {
+  0%   { background-color: rgb(110 155 192 / 0.32); box-shadow: inset 2px 0 0 #6E9BC0, 0 0 0 1px rgb(110 155 192 / 0.45); }
+  60%  { background-color: rgb(110 155 192 / 0.14); box-shadow: inset 2px 0 0 #6E9BC0, 0 0 0 1px rgb(110 155 192 / 0.2); }
+  100% { background-color: transparent; box-shadow: inset 2px 0 0 transparent, 0 0 0 1px transparent; }
+}
+.live-feed tbody tr:first-child { animation: scan-arrive 1.6s var(--ease-out) both; }
+@keyframes verdict-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.scan-verdict { animation: verdict-in 220ms var(--ease-out) both; }
+
+/* Status badge colour changes ease rather than snap */
+.status-badge { transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+
+/* Radix / sonner entrances get a slightly softer easing */
+[data-radix-popper-content-wrapper] > *, [role="dialog"] { animation-timing-function: var(--ease-out); }
+[data-sonner-toast] { box-shadow: var(--shadow-lift) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* TexTracer logo: the exact uploaded PNG, its transparent padding cropped by CSS only (file is untouched).
+   The artwork is dark navy, so a hairline light edge keeps it legible on navy without adding any backing plate. */
+.brand-logo { position: relative; display: block; flex-shrink: 0; overflow: hidden; aspect-ratio: 334 / 167; }
+.brand-logo img {
+  position: absolute; max-width: none; height: auto;
+  width: calc(676 / 334 * 100%); left: calc(-172 / 334 * 100%); top: calc(-67 / 167 * 100%);
+  filter: drop-shadow(0 0 0.6px #E8EDF3) drop-shadow(0 0 0.6px #E8EDF3) drop-shadow(0 0 1px #E8EDF3);
+}
+
+/* Legibility remaps for the dark theme: inline text colours that were authored for a light surface.
+   (--primary is a fill colour on navy; as text it is replaced with the lighter accent tints.) */
+.text-primary { color: var(--info-text); }
+.text-destructive { color: var(--destructive-text); }
+.text-success { color: var(--success-text); }
+.text-info { color: var(--info-text); }
+.text-warning-foreground { color: var(--warning-text); }
+.button-link, .text-primary.underline-offset-4 { color: var(--info-text); }
